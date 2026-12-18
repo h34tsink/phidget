@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Phidget v2.6.1 — Desk Buddy Release</title>
+  <style>
+    :root {
+      --bg: #161B26;
+      --surface: #1E2534;
+      --surface-alt: #131823;
+      --input-bg: #111620;
+      --border: #2D384F;
+      --accent: #4B89DC;
+      --accent-hover: #5E9AE8;
+      --cream: #E6DCB4;
+      --text: #EDF2FA;
+      --muted: #94A3B8;
+      --success: #6EE7A0;
+      --radius: 10px;
+      --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Code", "Consolas", ui-monospace, monospace;
+    }
+
+    html {
+      color-scheme: dark;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100dvb;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgb(75 137 220 / 0.14), transparent 70%),
+        var(--bg);
+    }
+
+    a {
+      color: var(--accent-hover);
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--cream);
+    }
+
+    :is(a, button, summary, [tabindex]):focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 2px;
+    }
+
+    .container {
+      inline-size: min(100% - 2rem, 1040px);
+      margin-inline: auto;
+      padding-block: clamp(1.5rem, 3vw, 3rem);
+    }
+
+    header.site-header {
+      border-block-end: 1px solid var(--border);
+      background-color: rgb(19 24 35 / 0.72);
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: safe center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-block: 0.9rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 600;
+      color: var(--cream);
+      text-decoration: none;
+    }
+
+    .brand img {
+      display: block;
+      inline-size: 32px;
+      block-size: 32px;
+      border-radius: 6px;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 0.5rem 1.25rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: clamp(1.25rem, 3vw, 2.5rem);
+      align-items: center;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(1.25rem, 3vw, 2.25rem);
+    }
+
+    .hero-icon {
+      display: block;
+      inline-size: clamp(72px, 12vw, 108px);
+      block-size: auto;
+      aspect-ratio: 1;
+      border-radius: 18px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.5rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-block-end: 0.6rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid rgb(75 137 220 / 0.5);
+      background-color: rgb(75 137 220 / 0.16);
+      color: var(--text);
+    }
+
+    .pill.version {
+      border-color: rgb(110 231 160 / 0.5);
+      background-color: rgb(110 231 160 / 0.14);
+      color: var(--success);
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.65rem, 1.1rem + 2vw, 2.45rem);
+      line-height: 1.2;
+      color: var(--cream);
+    }
+
+    .lead {
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+      max-inline-size: 62ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background-color: #252E42;
+      color: var(--text);
+    }
+
+    .btn:hover {
+      background-color: #2F3B54;
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn.primary {
+      background-color: var(--accent);
+      border-color: var(--accent-hover);
+      color: #fff;
+    }
+
+    .btn.primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .local-note {
+      margin: 0.9rem 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    section {
+      margin-block-start: clamp(1.75rem, 3vw, 2.75rem);
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.2rem, 1rem + 0.8vw, 1.55rem);
+      color: var(--cream);
+    }
+
+    h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
+      color: var(--cream);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .setup-list {
+      margin: 0;
+      padding-inline-start: 1.35rem;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background-color: var(--surface);
+    }
+
+    table {
+      inline-size: 100%;
+      border-collapse: collapse;
+      text-align: start;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      padding: 0.7rem 0.9rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    tbody tr:last-child td {
+      border-block-end: 0;
+    }
+
+    th {
+      color: var(--cream);
+      background-color: var(--surface-alt);
+      font-weight: 600;
+    }
+
+    kbd, code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background-color: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0.1em 0.4em;
+    }
+
+    .checksum-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-block-end: 0.6rem;
+    }
+
+    pre {
+      margin: 0;
+      padding: 1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background-color: var(--input-bg);
+      overflow-x: auto;
+    }
+
+    pre code {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    footer {
+      border-block-start: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-block-start: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar">
+      <a class="brand" href="#top">
+        <img src="../../icon.png" alt="Phidget icon" width="32" height="32">
+        <span>Phidget — Desk Buddy</span>
+      </a>
+      <nav aria-label="Release sections">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#install">Install &amp; Setup</a></li>
+          <li><a href="#shortcuts">Shortcuts</a></li>
+          <li><a href="#checksums">Checksums</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-icon" src="../../icon.png" alt="Phidget the 3D jumping spider companion" width="108" height="108" fetchpriority="high">
+      <div>
+        <div class="eyebrow">
+          <span class="pill version">v2.6.1 Release</span>
+          <span class="pill">Windows 10/11 x64</span>
+          <span class="pill">Godot 4.7.1 + .NET 8</span>
+        </div>
+        <h1 id="hero-title">Phidget — 3D Jumping Spider Companion &amp; Google Assistant</h1>
+        <p class="lead">
+          Phidget crawls and leaps inside your screen edges, welcomes multi-spider friends, holds stolen desktop props in 3D,
+          spins stylized click-through corner silk shelters, tracks cozy progression &amp; Firefly Frenzy, and brings a Gemini + Google Workspace Personal Assistant to Windows.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="https://github.com/h34tsink/phidget/releases/download/v2.6.1/Phidget-Setup-v2.6.1.exe">
+            Download Windows Installer (<span data-size="setup">79.5 MB</span>)
+          </a>
+          <a class="btn" href="https://github.com/h34tsink/phidget/releases/download/v2.6.1/Phidget-v2.6.1-win64.zip">
+            Portable ZIP (<span data-size="zip">100.4 MB</span>)
+          </a>
+          <a class="btn" href="https://github.com/h34tsink/phidget/releases/tag/v2.6.1">
+            GitHub Release Notes
+          </a>
+        </div>
+        <p class="local-note">
+          Local build outputs also available in <code>dist\Phidget-Setup-v2.6.1.exe</code> and <code>dist\Phidget-v2.6.1-win64.zip</code>.
+        </p>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="features-heading">
+      <h2 id="features-heading">What&apos;s Included in v2.6.1</h2>
+      <div class="feature-grid">
+        <article class="card">
+          <h3>Multi-Spider Companions &amp; Social Play</h3>
+          <p>Spawn up to 5 autonomous companion spiders in transparent 3D sub-windows via <em>Friends (Multi-Spider)</em>, each with its own coat preset, idle separation, and social interactions like GreetWave, DanceOff, PlayTag, ToyPass, and CuriosityHuddle.</p>
+        </article>
+        <article class="card">
+          <h3>Cozy Progression, 5-Tab Journal &amp; 3D Accessories</h3>
+          <p>Earn Silk XP across 8 Instar Molt Ranks, catalog 12 bug species, unlock 18 badges and 3 zero-guilt Daily Quests, and equip 5 procedural 3D Head Accessories (Focus Glasses, Bow Tie, Cyber Visor, Wizard Hat, Gold Crown) plus 3 Rare Coats.</p>
+        </article>
+        <article class="card">
+          <h3>Firefly Frenzy, Focus Buddy &amp; Trick-Shot Hoops</h3>
+          <p>Team up in the 30-second cooperative Firefly Frenzy arcade overlay, run Focus Buddy Pomodoro sprints with a golden corner-web arc, score bank/swish/long-shot Trick-Shot Hoops combos, and unlock Bouncy Marble, Firefly Decoy, and Paper Glider toys.</p>
+        </article>
+        <article class="card">
+          <h3>True 3D Held Props, 6 Hold Styles &amp; Active Grabbing</h3>
+          <p>Web-Balls, Cocoons, Icons, Cursors, and Carets render inside Phidget&apos;s rig as real 3D props between his front legs instead of hiding under his body, with 6 selectable hold styles and active front-leg grabbing near cursors and toys.</p>
+        </article>
+        <article class="card">
+          <h3>Stylized Silk Themes, Inpainting &amp; DWM Transparency</h3>
+          <p>Choose from 5 silk themes (Classic Comic, Cyber Circuit, Morning Dew, Golden Orb, Prism Holo), enjoy corner-gradient-aware seamless icon/word inpainting, and get crisp Windows DWM glass transparency without translucent dragline boxes.</p>
+        </article>
+        <article class="card">
+          <h3>Adaptive Day-Rhythm Greetings &amp; 3D Shader Polish</h3>
+          <p>Adaptive clock, idle, and PC wake tracking triggers Good Morning, Afternoon, Evening, and Night greetings with animated vector glyphs, backed by 120 FPS tuning, 3-point lighting, grounded contact shadows, ventral AO, and corneal reflections.</p>
+        </article>
+        <article class="card">
+          <h3>Live Typo Patrol &amp; Screen-Word Hunts</h3>
+          <p>Watches editable fields via UI Automation &amp; Windows OCR, optionally disambiguates via Gemini or local Ollama, camouflages desktop icons, and turns fixed typos or spotted words into word-seeded bugs he hunts and wraps.</p>
+        </article>
+        <article class="card">
+          <h3>Gemini Personal Assistant &amp; Verified Auto-Updates</h3>
+          <p>Press <kbd>Ctrl+Alt+Space</kbd> for AI chat, Morning Briefs, Tasks, and explicit Approval Gates for Gmail &amp; Calendar, plus automatic GitHub Release checks verified with <code>SHA256SUMS.txt</code> and portable settings export/import.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="install" aria-labelledby="install-heading">
+      <h2 id="install-heading">Install &amp; Quick Setup</h2>
+      <div class="card" style="margin-block-end: 1rem;">
+        <div class="checksum-header">
+          <h3 id="irm-label" style="margin:0;">One-Line PowerShell Install</h3>
+          <button type="button" class="btn" id="copy-irm-btn">Copy command</button>
+        </div>
+        <pre role="region" aria-labelledby="irm-label" tabindex="0"><code id="irm-block">irm https://raw.githubusercontent.com/h34tsink/phidget/main/install.ps1 | iex</code></pre>
+      </div>
+      <div class="card">
+        <ol class="setup-list">
+          <li>Ensure <a href="https://dotnet.microsoft.com/en-us/download/dotnet/8.0">.NET 8 Desktop Runtime (x64)</a> is installed on Windows 10 or 11.</li>
+          <li>Paste the PowerShell one-liner above, <strong>or</strong> run <strong>Phidget-Setup-v2.6.1.exe</strong> (per-user install into <code>%LOCALAPPDATA%\Programs\Phidget</code>, no admin needed), <strong>or</strong> extract the portable ZIP and open <code>Phidget.exe</code>.</li>
+          <li>Right-click Phidget → <strong>Settings...</strong> → <strong>AI &amp; Assistant</strong> to paste a <a href="https://aistudio.google.com/apikey">Google AI Studio key</a> (<code>AQ.</code> or <code>AIza</code>) and click <strong>Test Gemini</strong>.</li>
+          <li><em>Optional Google Workspace:</em> Under <strong>Workspace</strong>, enter a Desktop OAuth Client ID (with Gmail &amp; Calendar APIs enabled and your account listed in Test Users) and click <strong>Connect Google</strong>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="shortcuts" aria-labelledby="shortcuts-heading">
+      <h2 id="shortcuts-heading">Shortcuts &amp; Controls</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Input / Shortcut</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Left-click / Left-drag Phidget</td><td>Hop in place, or carry &amp; drop onto any window edge</td></tr>
+            <tr><td>Mouse wheel over Phidget</td><td>Slow scroll pets him; fast scroll startles him</td></tr>
+            <tr><td>Right-click or Tray right-click</td><td>Open quick-action menu &amp; tabbed Settings</td></tr>
+            <tr><td>Double-click empty desktop</td><td>Summon Phidget directly to that spot</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd></td><td>Toggle the Personal Assistant window</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Enter</kbd> / <kbd>Z</kbd></td><td>Accept top typo suggestion / undo most recent auto-fix</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="checksums" aria-labelledby="checksums-heading">
+      <div class="checksum-header">
+        <h2 id="checksums-heading" style="margin:0;">Verify Checksums (SHA-256)</h2>
+        <button type="button" class="btn" id="copy-sums-btn">Copy SHA-256 sums</button>
+      </div>
+      <pre role="region" aria-labelledby="checksums-heading" tabindex="0"><code id="checksums-block">b7a0e3aa3a6f25100b0df98e6d15e4db90155c0939f2114623b64cc947027c53  Phidget-Setup-v2.6.1.exe  (79.5 MB)
+489609c62438d5647eecea7f9c6a0a45178648c8e50751c0f8b50b530714a977  Phidget-v2.6.1-win64.zip  (100.4 MB)</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Phidget — Desk Buddy &middot; Built for Windows x64 &middot; Credentials remain locally encrypted under <code>%USERPROFILE%\.deskbuddy\</code>.
+    </div>
+  </footer>
+
+  <script>
+    function wireCopy(buttonId, codeId, idleLabel) {
+      const btn = document.getElementById(buttonId);
+      const src = document.getElementById(codeId);
+      if (!btn || !src) return;
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(src.textContent.trim());
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = idleLabel; }, 1800);
+        } catch {
+          btn.textContent = "Select & Ctrl+C";
+        }
+      });
+    }
+    wireCopy("copy-irm-btn", "irm-block", "Copy command");
+    wireCopy("copy-sums-btn", "checksums-block", "Copy SHA-256 sums");
+  </script>
+</body>
+</html>
